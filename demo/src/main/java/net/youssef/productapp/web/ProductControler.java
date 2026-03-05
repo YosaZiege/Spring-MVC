@@ -1,12 +1,13 @@
 package net.youssef.productapp.web;
 
+import jakarta.validation.Valid;
 import net.youssef.productapp.entities.Product;
 import net.youssef.productapp.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -23,6 +24,33 @@ public class ProductControler {
     @GetMapping("/delete")
     public String delete(@RequestParam(name= "id") Long id){
         productRepository.deleteById(id);
+        return "redirect:/index";
+    }
+    @GetMapping("/")
+    public  String home(){
+        return "redirect:/index";
+    }
+    @GetMapping("/newProduct")
+    public  String newProduct(Model model){
+        model.addAttribute("product" , new Product());
+        return "newproduct";
+    }
+    @PostMapping("/save")
+    public String save(@Valid @ModelAttribute("product") Product product , BindingResult result) {
+        if (result.hasErrors()) return "newproduct";
+        productRepository.save(product);
+        return "redirect:/index";
+    }
+
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable long id, Model model){
+        model.addAttribute("product", productRepository.findById(id).orElseThrow());
+        return "newproduct";
+    }
+    @PostMapping("/update")
+    public String update(@Valid @ModelAttribute("product") Product product, BindingResult result) {
+        if (result.hasErrors()) return "newproduct";
+        productRepository.save(product);
         return "redirect:/index";
     }
 }
