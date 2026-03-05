@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Products</title>
+    <link rel="stylesheet" type="text/css" href="/webjars/bootstrap/5.3.8/css/bootstrap.min.css">
 </head>
 <body>
-    <h1>Testing</h1>
-<div>
-    <table>
-        <thead>
+    <h1 class="">Testing</h1>
+<div class="p-3">
+    <table class="table">
+        <thead class="">
             <th>ID</th><th>Name</th><th>Price</th><th>Quantity</th>
         </thead>
         <tbody>
@@ -17,6 +18,9 @@
                 <td th:text="${p.name}"></td>
                 <td th:text="${p.price}"></td>
                 <td th:text="${p.quantity}"></td>
+                <td>
+                    <a class="btn btn-danger" th:href="@{/delete(id=${p.id})}">Delete</a>
+                </td>
             </tr>
         </tbody>
     </table>
