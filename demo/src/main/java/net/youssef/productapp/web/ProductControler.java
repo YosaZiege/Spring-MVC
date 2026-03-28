@@ -1,5 +1,6 @@
 package net.youssef.productapp.web;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import net.youssef.productapp.entities.Product;
 import net.youssef.productapp.repositories.ProductRepository;
@@ -21,7 +22,7 @@ public class ProductControler {
         model.addAttribute("productsList", products);
         return "products";
     }
-    @GetMapping("/delete")
+    @PostMapping("/delete")
     public String delete(@RequestParam(name= "id") Long id){
         productRepository.deleteById(id);
         return "redirect:/index";
@@ -52,5 +53,18 @@ public class ProductControler {
         if (result.hasErrors()) return "newproduct";
         productRepository.save(product);
         return "redirect:/index";
+    }
+    @GetMapping("/notAuthorized")
+    public String notAuthorized(){
+        return "notAuthorized";
+    }
+    @GetMapping("/login")
+    public String login(){
+        return "login";
+    }
+    @GetMapping("/logout")
+    public String logout(HttpSession session){
+        session.invalidate();
+        return "login"; 
     }
 }
